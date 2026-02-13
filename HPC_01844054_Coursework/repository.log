@@ -1,0 +1,198 @@
+commit 40cd8e207484bf5513f5e46d0b46b5a26da17457
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Thu Mar 20 20:51:32 2025 +0000
+
+    Version FINAL MD Simulation
+
+M	include/LJForce_GPU.h
+M	include/md_functions.h
+A	md_run.slr
+M	src/md.cpp
+M	src/md_cuda.cpp
+M	src/md_functions.cpp
+M	src/md_par.cpp
+M	src/md_serial.cpp
+M	tests/md_tests.cpp
+
+commit 24914a935544fb13e7b9e2615900731a6efa826a
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Wed Mar 19 20:42:04 2025 +0000
+
+    Version 12 MD Simulation Improved Directory Strucutre
+
+M	CUDA/LJForce_GPU.cu
+R100	include/mdsim_cuda/LJForce_GPU.h	include/LJForce_GPU.h
+R094	include/mdsim/md_functions.h	include/md_functions.h
+R100	include/mdtracker/performanceTracker.h	include/performanceTracker.h
+M	src/md.cpp
+M	src/md_cuda.cpp
+M	src/md_functions.cpp
+M	src/md_par.cpp
+M	src/md_serial.cpp
+M	tests/md_tests.cpp
+
+commit 80624428435919a58e6de156151144dd9e511ccc
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Wed Mar 19 00:11:07 2025 +0000
+
+    Version 11 MD Simualation Created Doxygen Documentation
+
+M	.gitignore
+M	CUDA/LJForce_GPU.cu
+D	docs/CMakeLists.txt
+M	include/mdsim/md_functions.h
+M	src/md.cpp
+A	src/md_cuda.cpp
+M	tests/md_tests.cpp
+
+commit 590e77f3b44a27a0da215a08468ce71ad3118e03
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Tue Mar 18 19:20:46 2025 +0000
+
+    Version 10 Added data logging to test cases
+
+M	include/mdsim/md_functions.h
+M	include/mdsim_cuda/LJForce_GPU.h
+M	include/mdtracker/performanceTracker.h
+M	src/md.cpp
+M	src/md_functions.cpp
+M	src/md_par.cpp
+M	src/md_serial.cpp
+M	tests/md_tests.cpp
+
+commit ff2ee3420ec5a0f32f5f9941069459ff70221d61
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Sun Mar 16 19:42:38 2025 +0000
+
+    Updated .gitignore
+
+M	.gitignore
+
+commit 997ecfc60554114c7913cf1a219ccbcbfb4dda51
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Sun Mar 16 19:42:11 2025 +0000
+
+    Version 9 Created Performance Tracker Class for simulation performance analysis
+
+M	CUDA/LJForce_GPU.cu
+M	include/mdsim/md_functions.h
+M	include/mdsim_cuda/LJForce_GPU.h
+A	include/mdtracker/performanceTracker.h
+M	src/md.cpp
+M	src/md_functions.cpp
+M	src/md_par.cpp
+M	src/md_serial.cpp
+M	tests/md_tests.cpp
+
+commit 984bab8119778769d9fa6991ac95ba52a40b2756
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Sun Mar 16 15:09:32 2025 +0000
+
+    Version 1.8 MD Simulation Restrucutred + GPU Code
+
+M	.gitignore
+D	CMakeLists.txt
+A	CUDA/LJForce_GPU.cu
+A	docs/CMakeLists.txt
+R085	md_functions.h	include/mdsim/md_functions.h
+A	include/mdsim_cuda/LJForce_GPU.h
+D	md
+D	md_cuda.cpp
+D	md_tests
+R092	md.cpp	src/md.cpp
+R099	md_functions.cpp	src/md_functions.cpp
+R099	md_par.cpp	src/md_par.cpp
+R099	md_serial.cpp	src/md_serial.cpp
+R099	md_tests.cpp	tests/md_tests.cpp
+
+commit 66f6b46d988a6a976f5cd6a185108a0b664b3d95
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Sun Mar 16 01:17:20 2025 +0000
+
+    Veriosn 1.7 MD Simulation Serial + OpenMP
+
+M	.gitignore
+M	CMakeLists.txt
+A	md
+M	md.cpp
+A	md_cuda.cpp
+M	md_functions.cpp
+M	md_functions.h
+A	md_par.cpp
+A	md_serial.cpp
+M	md_tests.cpp
+
+commit c8458834653c090e2e839da7c8a12aa653becf34
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Thu Mar 13 00:44:22 2025 +0000
+
+    Updated gitignore. file
+
+M	.gitignore
+
+commit 6efb3904f866522064c6109ac117d2946f32e4db
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Thu Mar 13 00:40:26 2025 +0000
+
+    Version 1.6 MD Simulation Optimised using Cell Lists, Started OpenMP Implementation
+
+M	CMakeLists.txt
+M	md.cpp
+M	md_functions.cpp
+M	md_functions.h
+M	md_tests.cpp
+
+commit 1e87f5347044af551afe16f637cb5b64637a11a9
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Tue Mar 11 00:50:59 2025 +0000
+
+    Version 1.5 MD Simualtion with Unit Tests (Working, Organised Code, Input Test Conditions)
+
+M	CMakeLists.txt
+M	md.cpp
+M	md_functions.cpp
+M	md_functions.h
+M	md_tests.cpp
+
+commit 13e58585e0462873108952573fe5909d5deed99c
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Sun Mar 9 23:15:09 2025 +0000
+
+    Version 1.4 MD Simulation with Unit Tests (Test 5 & 6 Fail)
+
+M	CMakeLists.txt
+M	md.cpp
+M	md_functions.cpp
+M	md_functions.h
+A	md_tests
+M	md_tests.cpp
+
+commit 967043a96307952e95b6b570b3aeaac30daf7dd5
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Sat Mar 8 12:01:13 2025 +0000
+
+    Version 1.3 Complete Molecular Dynamics Code (No Unit Test)
+
+M	.gitignore
+A	CMakeLists.txt
+M	md.cpp
+A	md_functions.cpp
+A	md_functions.h
+A	md_tests.cpp
+
+commit d268df7b8d56874187f87870f3f6353f9a304227
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Sun Mar 2 13:22:55 2025 +0000
+
+    Version 1.2 Complete Molecular Dynamics Simulation without types or masses of particles
+
+A	.gitignore
+M	md.cpp
+
+commit ca97cf14a87f5da772ac9df362b9969788aff269
+Author: rohin <rohin-nayar@imperial.ac.uk>
+Date:   Tue Feb 25 12:10:40 2025 +0000
+
+    Version 1.1: Setting up Code Framework for Molecular Dynamics Simulation
+
+A	md.cpp

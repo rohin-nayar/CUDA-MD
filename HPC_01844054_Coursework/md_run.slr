@@ -1,0 +1,80 @@
+#!/bin/bash
+#SBATCH --job-name=md
+#SBATCH --output=md_%j.out
+#SBATCH --error=md_%j.err
+#SBATCH --time=3:00:00
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=48       # Request 48 CPU cores
+#SBATCH --partition=short
+
+# Define simulation parameters
+NUM_PARTICLES=10000
+DOMAIN_SIZE=50
+TEMPERATURE=50
+
+# Create directories for results
+mkdir -p openmp_study
+
+# Build the parallel executable
+make mdpar
+echo "------------------------------------------------------------"
+echo "Executable built successfully"
+
+# Initialize files
+timestamp=$(date "+%a %d %b %T %Z %Y")
+CSV_FILE="openmp/md_par_temp${TEMPERATURE}_v3.csv"
+LOG_FILE="openmp/md_par_temp${TEMPERATURE}_v3.log"
+
+# Start log file
+echo "Starting MD simulation benchmark with temperature = $TEMPERATURE at $timestamp" | tee $LOG_FILE
+echo "------------------------------------------------------------" | tee -a $LOG_FILE
+echo "Executable built successfully" | tee -a $LOG_FILE
+echo "Results will be saved to $CSV_FILE" | tee -a $LOG_FILE
+echo "------------------------------------------------------------" | tee -a $LOG_FILE
+
+# Initialize CSV file with header
+echo "threads,runtime,speedup" > $CSV_FILE
+
+# Run single-threaded test first to get baseline
+export OMP_NUM_THREADS=1
+echo "Running baseline test with 1 thread..." | tee -a $LOG_FILE
+
+# Run simulation and capture its output
+simulation_output=$(./mdpar --Lx $DOMAIN_SIZE --Ly $DOMAIN_SIZE --Lz $DOMAIN_SIZE --dt 0.001 --T 10 --ic-random --N $NUM_PARTICLES --percent-type1 50 --temperature $TEMPERATURE)
+
+# Extract the runtime using grep
+single_thread_time=$(echo "$simulation_output" | grep -oP "Total simulation time: \K[0-9.]+")
+
+echo "Baseline (1 thread) runtime: $single_thread_time seconds" | tee -a $LOG_FILE
+echo "------------------------------------------------------------" | tee -a $LOG_FILE
+
+# Save baseline result
+echo "1,$single_thread_time,1.0" >> $CSV_FILE
+
+# Run tests with different numbers of threads
+for threads in 2 4 8 16 24 32 40 48
+do
+    # Set number of OpenMP threads
+    export OMP_NUM_THREADS=$threads
+    
+    echo "Running with $threads threads..." | tee -a $LOG_FILE
+    
+    # Run simulation and capture its output
+    simulation_output=$(./mdpar --Lx $DOMAIN_SIZE --Ly $DOMAIN_SIZE --Lz $DOMAIN_SIZE --dt 0.001 --T 10 --ic-random --N $NUM_PARTICLES --percent-type1 50 --temperature $TEMPERATURE)
+    
+    # Extract the runtime using grep
+    runtime=$(echo "$simulation_output" | grep -oP "Total simulation time: \K[0-9.]+")
+    
+    # Calculate speedup
+    speedup=$(echo "scale=4; $single_thread_time / $runtime" | bc)
+    
+    # Save to CSV file
+    echo "$threads,$runtime,$speedup" >> $CSV_FILE
+    
+    # Log results
+    echo "Completed run with $threads threads. Runtime: $runtime seconds, Speedup: $speedup" | tee -a $LOG_FILE
+    echo "------------------------------------------------------------" | tee -a $LOG_FILE
+done
+
+# Print final message
+echo "Benchmark complete. Results saved to $CSV_FILE and log to $LOG_FILE"
